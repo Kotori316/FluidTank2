@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
+    "bottom": "fluidtank:block/cat_front",
     "side": "fluidtank:block/cat_side",
     "top": "fluidtank:block/cat_front"
   }

@@ -76,7 +76,11 @@ final class StateAndModelProvider extends ModelProvider {
     }
 
     void catBlock(BlockModelGenerators blockModels) {
-        var location = TexturedModel.CUBE_TOP.updateTexture(t -> t.put(TextureSlot.SIDE, blockTexture("cat_side")).put(TextureSlot.TOP, blockTexture("cat_front")))
+        var location = TexturedModel.CUBE_BOTTOM_TOP
+            .updateTexture(t -> 
+                t.put(TextureSlot.SIDE, blockTexture("cat_side"))
+                    .put(TextureSlot.TOP, blockTexture("cat_front"))
+                    .put(TextureSlot.BOTTOM, blockTexture("cat_front")))
             .create(FluidTank.BLOCK_CAT.get(), blockModels.modelOutput);
         blockModels.blockStateOutput.accept(
             BlockModelGenerators.createSimpleBlock(FluidTank.BLOCK_CAT.get(), BlockModelGenerators.plainVariant(location))

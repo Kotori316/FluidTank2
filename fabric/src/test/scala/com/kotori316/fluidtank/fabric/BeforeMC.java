@@ -8,6 +8,7 @@ import com.kotori316.fluidtank.tank.BlockTank;
 import com.kotori316.fluidtank.tank.PlatformTankAccess;
 import com.kotori316.fluidtank.tank.Tier;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.fabricmc.fabric.impl.transfer.TransferApiImpl;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -32,6 +33,8 @@ public abstract class BeforeMC {
         if (!initialized.getAndSet(true)) {
             SharedConstants.tryDetectVersion();
             Bootstrap.bootStrap();
+            // Fabric API registers the fluid storage of buckets and potions here. It is not called automatically in unit tests.
+            TransferApiImpl.init();
             PlatformConfigAccess.setInstance(ConfigData::FOR_TEST);
             PlatformTankAccess.setInstance(new TestPlatformTankAccessFabric());
             setPotionComponent();

@@ -4,14 +4,14 @@ import com.kotori316.fluidtank.fluids.{FluidAmount, FluidAmountUtil}
 import com.kotori316.fluidtank.neoforge.fluid.NeoForgeConverter
 import com.kotori316.fluidtank.neoforge.test.BeforeMC
 import net.minecraft.world.level.material.Fluids
-import net.neoforged.neoforge.fluids.{FluidStack, FluidType}
+import net.neoforged.neoforge.fluids.{FluidInstance, FluidStack}
 import org.junit.jupiter.api.{Assertions, DynamicNode, DynamicTest, TestFactory}
 
 class NeoForgeConverterTest extends BeforeMC {
   private val conversion: Map[FluidAmount, FluidStack] = Map(
     FluidAmountUtil.EMPTY -> FluidStack.EMPTY,
-    FluidAmountUtil.BUCKET_WATER -> new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME),
-    FluidAmountUtil.BUCKET_LAVA -> new FluidStack(Fluids.LAVA, FluidType.BUCKET_VOLUME),
+    FluidAmountUtil.BUCKET_WATER -> new FluidStack(Fluids.WATER, FluidInstance.BUCKET_VOLUME),
+    FluidAmountUtil.BUCKET_LAVA -> new FluidStack(Fluids.LAVA, FluidInstance.BUCKET_VOLUME),
   )
 
   @TestFactory

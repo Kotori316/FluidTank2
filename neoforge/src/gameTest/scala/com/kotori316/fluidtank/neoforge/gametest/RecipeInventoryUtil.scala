@@ -46,7 +46,7 @@ object RecipeInventoryUtil {
   private final class DummyContainer extends AbstractContainerMenu(null, 35) {
     private val inventory = new SimpleContainer(9)
     for (i <- 0 until inventory.getContainerSize) {
-      addSlot(new Slot(inventory, i, 0, 0))
+      addSlot(new Slot(inventory, i, 0, 0, Slot.Section.CONTAINER))
     }
 
     override def stillValid(player: Player) = false

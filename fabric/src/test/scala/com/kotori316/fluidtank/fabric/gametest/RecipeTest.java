@@ -16,14 +16,10 @@ import com.kotori316.testutil.common.TestFunction;
 import com.mojang.serialization.JsonOps;
 import io.netty.buffer.ByteBufAllocator;
 import net.fabricmc.fabric.impl.resource.conditions.ResourceConditionsImpl;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -242,12 +238,7 @@ public final class RecipeTest extends RecipeTestCommon {
     private static boolean checkCondition(GameTestHelper helper, JsonObject read) {
 
         return ResourceConditionsImpl.applyResourceConditions(read, "TEST", Identifier.fromNamespaceAndPath(FluidTankCommon.modId, CaseFormat.LOWER_CAMEL.to(CaseFormat.LOWER_UNDERSCORE, "checkCondition")),
-            new RegistryOps.RegistryInfoLookup() {
-                @Override
-                public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
-                    return Optional.of(helper.getLevel().registryAccess().lookupOrThrow(key));
-                }
-            });
+            helper.getLevel().registryAccess());
     }
 
     static void loadFromFile(GameTestHelper helper, Path path) {

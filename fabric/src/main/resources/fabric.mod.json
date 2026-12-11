@@ -30,9 +30,9 @@
     ]
   },
   "depends": {
-    "fabric-api": ">=0.161.0+26.3",
+    "fabric-api": ">=0.169.3+26.4",
     "minecraft": ">=${mc_version}",
-    "kotori_scala": ">=6.0.0"
+    "kotori_scala": ">=7.0.0"
   },
   "custom": {
     "kotori316_version_checker": "${update_url}"

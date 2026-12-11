@@ -35,6 +35,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -54,7 +55,7 @@ final class NeoForgePlatformAccess implements PlatformAccess {
 
     @Override
     public boolean isGaseous(Fluid fluid) {
-        return fluid.getFluidType().isLighterThanAir();
+        return fluid.defaultFluidState().is(Tags.Fluids.LIGHTER_THAN_AIR);
     }
 
     @Override
@@ -160,12 +161,12 @@ final class NeoForgePlatformAccess implements PlatformAccess {
 
     @Override
     public @Nullable SoundEvent getEmptySound(GenericAmount<FluidLike> fluid) {
-        return FluidLike.asFluid(fluid.content(), Fluids.WATER).getFluidType().getSound(NeoForgeConverter.toStack(fluid), SoundActions.BUCKET_EMPTY);
+        return FluidLike.asFluid(fluid.content(), Fluids.WATER).getSound(SoundActions.BUCKET_EMPTY);
     }
 
     @Override
     public @Nullable SoundEvent getFillSound(GenericAmount<FluidLike> fluid) {
-        return FluidLike.asFluid(fluid.content(), Fluids.WATER).getFluidType().getSound(NeoForgeConverter.toStack(fluid), SoundActions.BUCKET_FILL);
+        return FluidLike.asFluid(fluid.content(), Fluids.WATER).getPickupSound().orElse(null);
     }
 
     @Override

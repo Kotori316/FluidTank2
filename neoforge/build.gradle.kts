@@ -127,7 +127,8 @@ dependencies {
         isTransitive = false
     }
 
-    implementation(
+    // TODO: Jade 26.4.1 fails to load with NeoForge 26.4.0.16 (CustomizeGuiOverlayEvent was removed). Back to implementation when fixed.
+    compileOnly(
         "curse.maven:jade-324717:${project.property("jade_neoforge_id")}"
     )
     compileOnly(
@@ -140,6 +141,7 @@ dependencies {
     runtimeOnly("mezz.jei:jei-${project.property("jei_neoforge_repo_version")}-neoforge:${project.property("jei_neoforge_version")}") {
         isTransitive = false
     }
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.property("jei_neoforge_repo_version")}-neoforge:${project.property("mezz_config_neoforge_version")}")
     // Test Dependencies.
     // Required these libraries to execute the tests.
     // The library will avoid errors of ForgeRegistry and Capability.

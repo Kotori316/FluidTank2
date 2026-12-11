@@ -1,7 +1,7 @@
 package com.kotori316.fluidtank.neoforge.integration.neoforge;
 
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -97,11 +97,11 @@ public final class SingleBucketResourceHandler implements ResourceHandler<FluidR
     public ItemResource newBucket(FluidResource newResource, int newAmount) {
         if (newAmount == 0) {
             return ItemResource.of(Items.BUCKET);
-        } else if (newAmount != FluidType.BUCKET_VOLUME) {
+        } else if (newAmount != FluidInstance.BUCKET_VOLUME) {
             return ItemResource.EMPTY;
         } else {
             var newStack = newResource.toStack(newAmount);
-            return ItemResource.of(newStack.getFluidType().getBucket(newStack));
+            return ItemResource.of(newStack.getFluid().getBucket(newStack));
         }
     }
 }

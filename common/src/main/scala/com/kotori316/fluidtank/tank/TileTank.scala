@@ -7,7 +7,7 @@ import com.kotori316.fluidtank.contents.{GenericUnit, Tank}
 import com.kotori316.fluidtank.fluids.*
 import com.kotori316.fluidtank.tank.TileTank.{KEY_STACK_NAME, KEY_TANK, KEY_TIER}
 import com.kotori316.fluidtank.{DebugLogging, FluidTankCommon}
-import net.minecraft.core.{BlockPos, HolderLookup}
+import net.minecraft.core.{BlockPos, HolderGetter}
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.{Component, ComponentSerialization}
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
@@ -71,7 +71,7 @@ abstract class TileTank(var tier: Tier, t: BlockEntityType[? <: TileTank], p: Bl
     super.saveAdditional(output)
   }
 
-  override def getUpdateTag(provider: HolderLookup.Provider): CompoundTag = this.saveWithoutMetadata(provider)
+  override def getUpdateTag(provider: HolderGetter.Provider): CompoundTag = this.saveWithoutMetadata(provider)
 
   override def getUpdatePacket: ClientboundBlockEntityDataPacket = ClientboundBlockEntityDataPacket.create(this)
 

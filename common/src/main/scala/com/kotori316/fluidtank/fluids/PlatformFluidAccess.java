@@ -7,6 +7,7 @@ import com.kotori316.fluidtank.potions.PotionFluidHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -163,7 +164,7 @@ class PlatformFluidAccessHolder {
             if (toFill.content() instanceof VanillaFluid vanillaFluid) {
                 // Just for vanilla bucket
                 if (fluidContainer.getItem() == Items.BUCKET && toFill.hasOneBucket()) {
-                    var filledItem = vanillaFluid.fluid().getBucket().getDefaultInstance();
+                    var filledItem = BuiltInRegistries.ITEM.getValueOrThrow(vanillaFluid.fluid().getBucket()).getDefaultInstance();
                     var filledAmount = toFill.setAmount(GenericUnit.ONE_BUCKET());
                     return new TransferStack(filledAmount, filledItem);
                 }
@@ -198,7 +199,7 @@ class PlatformFluidAccessHolder {
         @Override
         @SuppressWarnings("deprecation")
         public SoundEvent getEmptySound(GenericAmount<FluidLike> fluid) {
-            return FluidLike.asFluid(fluid.content(), Fluids.WATER).is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+            return FluidLike.asFluid(fluid.content(), Fluids.WATER).defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         }
 
         @Override

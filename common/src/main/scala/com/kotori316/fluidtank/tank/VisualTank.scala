@@ -4,7 +4,6 @@ import cats.implicits.catsSyntaxEq
 import com.kotori316.fluidtank.config.PlatformConfigAccess
 import com.kotori316.fluidtank.contents.GenericUnit
 import com.kotori316.fluidtank.render.Box
-import net.minecraft.util.Mth
 
 import scala.math.Ordering.Implicits.infixOrderingOps
 
@@ -39,7 +38,7 @@ class VisualTank {
    * @return (minY, maxY)
    */
   def getFluidHeight(capacity: Double, amount: Double, lowerBound: Double, upperBound: Double, minRatio: Double, isGaseous: Boolean): (Double, Double) = {
-    val ratio = Mth.clamp(amount / capacity, minRatio, 1)
+    val ratio = Math.clamp(amount / capacity, minRatio, 1d)
     val height = (upperBound - lowerBound) * ratio
     if (isGaseous) {
       (upperBound - height, upperBound)

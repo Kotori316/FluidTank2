@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.special.SpecialModelRenderer
 import net.minecraft.client.resources.model.sprite.SpriteGetter
 import net.minecraft.resources.Identifier
-import net.minecraft.util.{Mth, Unit as UtilUnit}
+import net.minecraft.util.Unit as UtilUnit
 import net.minecraft.world.item.ItemStack
 import org.joml.{Vector3f, Vector3fc}
 
@@ -28,7 +28,7 @@ final class RenderReservoirItem(protected val model: ReservoirModel, protected v
 
     val tank = patterns.tank
     if (tank.hasContent) {
-      val ratio = Mth.clamp(tank.content.amount.asForgeDouble / tank.capacity.asForgeDouble, 0.1d, 1d)
+      val ratio = Math.clamp(tank.content.amount.asForgeDouble / tank.capacity.asForgeDouble, 0.1d, 1d)
       val (minY, maxY) = if (tank.content.isGaseous) {
         (1d - ratio, 1d)
       } else {

@@ -30,7 +30,7 @@ abstract class BlockTank(val tier: Tier) extends Block(
     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(FluidTankCommon.modId, tier.getBlockName)))
 ) with EntityBlock {
 
-  registerDefaultState(this.getStateDefinition.any.setValue[TankPos, TankPos](TankPos.TANK_POS_PROPERTY, TankPos.SINGLE))
+  registerDefaultState(this.getStateDefinition.any.setValue[TankPos](TankPos.TANK_POS_PROPERTY, TankPos.SINGLE))
   final val itemBlock: ItemBlockTank = createTankItem()
 
   protected def createTankItem(): ItemBlockTank = new ItemBlockTank(this)

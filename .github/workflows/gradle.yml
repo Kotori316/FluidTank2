@@ -221,15 +221,16 @@ jobs:
           REF_NAME: ${{ github.head_ref }}
       - name: Get sha
         id: get-sha
-        uses: 'Kotori316/vrt-key-action@e30535495397ae854459b1d1d37e6e1ad7c13caa' # v2.2.0
+        uses: 'Kotori316/vrt-key-action@442f090ba6d95af4ce294d556777b8784994bd24' # v3.0.0
         with:
           save-key: ${{ github.event_name == 'push' }}
+          fail-on-not-found: 'false'
       - name: VRT Push
         run: npm run "${COMMAND}"
         working-directory: vrt
         env:
           COMMAND: ${{ github.event_name == 'push' && 'run:ci-push' || 'run:ci-pr' }}
-          EXPECTED_KEY: ${{ steps.get-sha.outputs.key }}
+          EXPECTED_KEY: ${{ steps.get-sha.outputs.key || 'nothing' }}
           ACTUAL_KEY: ${{ steps.get-sha.outputs.actual-key }}
           AWS_ACCESS_KEY_ID: ${{ steps.get-secrets.outputs.cloudflare_access_key }}
           AWS_SECRET_ACCESS_KEY: ${{ steps.get-secrets.outputs.cloudflare_secret_key }}

@@ -202,7 +202,6 @@ jobs:
           service_account: ${{secrets.GCP_SERVICE_ACCOUNT}}
       - name: Get credentials
         id: get-secrets
-        if: false
         uses: google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262 # v3.0.0
         with:
           secrets: |-
@@ -213,7 +212,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           set -eux
-          git config --global --add safe.directory $(pwd)
+          git config --global --add safe.directory "$(pwd)"
           git branch -vv
           git fetch
           git switch "${REF_NAME}"
@@ -222,13 +221,11 @@ jobs:
           REF_NAME: ${{ github.head_ref }}
       - name: Get sha
         id: get-sha
-        if: false
         uses: 'Kotori316/vrt-key-action@e30535495397ae854459b1d1d37e6e1ad7c13caa' # v2.2.0
         with:
           save-key: ${{ github.event_name == 'push' }}
       - name: VRT Push
         run: npm run "${COMMAND}"
-        if: false
         working-directory: vrt
         env:
           COMMAND: ${{ github.event_name == 'push' && 'run:ci-push' || 'run:ci-pr' }}

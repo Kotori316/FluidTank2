@@ -41,7 +41,7 @@ public final class LightEmissionTest implements FluidTankClientGameTest {
             var tankBlock = PlatformTankAccess.getInstance().getTankBlockMap().get(Tier.WOOD).get().defaultBlockState();
             c.placeBlockRelativeOffset(3, BlockPos.ZERO.above(), tankBlock);
         });
-        singlePlayerContext.getClientLevel().waitForChunksRender();
+        singlePlayerContext.getConnection().waitForChunksRender();
 
         // Take screenshots for each fill level
         for (var ratio : FILL_RATIOS) {
@@ -58,7 +58,7 @@ public final class LightEmissionTest implements FluidTankClientGameTest {
             });
 
             context.waitTicks(PACKET_WAIT_TICKS);
-            singlePlayerContext.getClientLevel().waitForChunksRender();
+            singlePlayerContext.getConnection().waitForChunksRender();
             testInstance.takeScreenshot(context,
                 s -> s.concat("/night"),
                 "%s_night_level_%d".formatted(fluidName, amount));

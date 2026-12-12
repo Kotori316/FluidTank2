@@ -229,7 +229,7 @@ jobs:
           REF_NAME: ${{ github.head_ref }}
       - name: Get sha
         id: get-sha
-        uses: 'Kotori316/vrt-key-action@e30535495397ae854459b1d1d37e6e1ad7c13caa' # v2.2.0
+        uses: 'Kotori316/vrt-key-action@442f090ba6d95af4ce294d556777b8784994bd24' # v3.0.0
         with:
           save-key: ${{ github.event_name == 'push' }}
       - name: VRT Push

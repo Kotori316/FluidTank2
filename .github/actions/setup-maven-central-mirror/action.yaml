@@ -1,0 +1,11 @@
+name: Set up Maven Central mirror
+description: Install a Gradle init script that resolves Maven Central through Google's mirror (to avoid 429 errors)
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        gradle_user_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
+        mkdir -p "$gradle_user_home/init.d"
+        cp "${{ github.action_path }}/maven-central-mirror.init.gradle.kts" "$gradle_user_home/init.d/maven-central-mirror.init.gradle.kts"
+        echo "Installed init script to $gradle_user_home/init.d"

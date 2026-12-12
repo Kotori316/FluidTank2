@@ -146,6 +146,8 @@ jobs:
   fabric-client-test:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
+    container:
+      image: eclipse-temurin:25-jdk-resolute
     permissions:
       id-token: write
       contents: read
@@ -155,22 +157,17 @@ jobs:
       DISABLE_NEOFORGE: true
       SCREENSHOT_DIR: /tmp/vrt/screenshots
     steps:
+      - name: Install dependencies
+        run: apt-get update && apt-get install -y git xvfb x11-xserver-utils pulseaudio libflite1 libopenal1 mesa-vulkan-drivers
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: '0'
       - uses: gradle/actions/wrapper-validation@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
-      - name: Setup Java JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version: '25.0.5+100000002.0.LTS'
       - run: chmod +x ./gradlew
       - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           cache-read-only: true
           add-job-summary: 'on-failure'
-      - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y xvfb x11-xserver-utils pulseaudio libflite1 libopenal1
       - name: Start audio server
         run: |
           pulseaudio --start --exit-idle-time=-1

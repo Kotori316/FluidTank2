@@ -26,6 +26,7 @@ jobs:
         with:
           cache-read-only: ${{ github.event_name != 'push' }}
           add-job-summary: 'on-failure'
+      - uses: ./.github/actions/setup-maven-central-mirror
       - run: ./gradlew javaToolchains assemble publishToMavenLocal --scan
       - run: ./gradlew checkChangelog
       - run: ./gradlew checkReleaseVersion
@@ -65,6 +66,7 @@ jobs:
         with:
           cache-read-only: ${{ github.event_name != 'push' }}
           add-job-summary: 'on-failure'
+      - uses: ./.github/actions/setup-maven-central-mirror
       - name: ${{ matrix.platform }} JUnit
         run: ./gradlew :${{ matrix.platform }}:${{ matrix.platform == 'neoforge' && 'testJunit' || 'test' }}
         env:
@@ -128,6 +130,7 @@ jobs:
         with:
           cache-read-only: ${{ github.event_name != 'push' }}
           add-job-summary: 'on-failure'
+      - uses: ./.github/actions/setup-maven-central-mirror
       - run: ./gradlew :neoforge:commonDataGenClasses
         env:
           TEST_UTILITY_LOG_ALL_DATA: true
@@ -145,10 +148,9 @@ jobs:
 
   fabric-client-test:
     runs-on: ubuntu-26.04-arm
-    if: false
     timeout-minutes: 15
     container:
-      image: mcr.microsoft.com/devcontainers/java:25
+      image: eclipse-temurin:25-jdk-resolute
     permissions:
       id-token: write
       contents: read
@@ -158,29 +160,18 @@ jobs:
       DISABLE_NEOFORGE: true
       SCREENSHOT_DIR: /tmp/vrt/screenshots
     steps:
+      - name: Install dependencies
+        run: apt-get update && apt-get install -y git xvfb libopenal1 mesa-vulkan-drivers libatomic1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: '0'
       - uses: gradle/actions/wrapper-validation@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
-      - name: Setup Java JDK
-        if: false
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version: '25.0.5+100000002.0.LTS'
       - run: chmod +x ./gradlew
       - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
         with:
           cache-read-only: true
           add-job-summary: 'on-failure'
-      - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y xvfb x11-xserver-utils pulseaudio libflite1 libopenal1
-      - name: Start audio server
-        if: false
-        run: |
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=DummyOutput
-          pactl set-default-sink DummyOutput
+      - uses: ./.github/actions/setup-maven-central-mirror
       - run: |
           echo "path=$(find /usr/lib -name 'libopenal.so.1' | head -1)" >> $GITHUB_OUTPUT
         id: openal
@@ -221,7 +212,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           set -eux
-          git config --global --add safe.directory $(pwd)
+          git config --global --add safe.directory "$(pwd)"
           git branch -vv
           git fetch
           git switch "${REF_NAME}"
@@ -230,15 +221,16 @@ jobs:
           REF_NAME: ${{ github.head_ref }}
       - name: Get sha
         id: get-sha
-        uses: 'Kotori316/vrt-key-action@e30535495397ae854459b1d1d37e6e1ad7c13caa' # v2.2.0
+        uses: 'Kotori316/vrt-key-action@442f090ba6d95af4ce294d556777b8784994bd24' # v3.0.0
         with:
           save-key: ${{ github.event_name == 'push' }}
+          fail-on-not-found: 'false'
       - name: VRT Push
         run: npm run "${COMMAND}"
         working-directory: vrt
         env:
           COMMAND: ${{ github.event_name == 'push' && 'run:ci-push' || 'run:ci-pr' }}
-          EXPECTED_KEY: ${{ steps.get-sha.outputs.key }}
+          EXPECTED_KEY: ${{ steps.get-sha.outputs.key || 'nothing' }}
           ACTUAL_KEY: ${{ steps.get-sha.outputs.actual-key }}
           AWS_ACCESS_KEY_ID: ${{ steps.get-secrets.outputs.cloudflare_access_key }}
           AWS_SECRET_ACCESS_KEY: ${{ steps.get-secrets.outputs.cloudflare_secret_key }}

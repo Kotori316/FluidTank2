@@ -67,6 +67,8 @@ loom {
             displayName = "Fabric Client GameTest"
             systemProperties.put("fabric.client.gametest", "")
             systemProperties.put("fabric.client.gametest.disableNetworkSynchronizer", "true")
+            // Allow software Vulkan (llvmpipe/lavapipe). Without this, Minecraft 26.4 skips CPU devices and the game can't start on CI without GPU.
+            systemProperties.put("renderpearl.vulkan.allowcpudevice", "true")
             runDirectory = file("run-client")
             sourceSet = sourceSets["clientTest"].name
             // val openalLib = System.getenv("OPENAL_LIB")

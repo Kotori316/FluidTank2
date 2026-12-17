@@ -75,6 +75,19 @@ jobs:
         run: ./gradlew downloadAssets || ./gradlew downloadAssets || true
         env:
           RUN_GAME_TEST: true
+      - name: Compile Common DataGen
+        if: ${{ matrix.platform == 'neoforge' }}
+        run: ./gradlew :${{ matrix.platform }}:commonDataGenClasses
+        env:
+          TEST_UTILITY_LOG_ALL_DATA: true
+          RUN_DATA_GEN: true
+      - name: Common DataGen
+        if: ${{ matrix.platform == 'neoforge' }}
+        run: ./gradlew :${{ matrix.platform }}:runCommonData
+        timeout-minutes: 5
+        env:
+          TEST_UTILITY_LOG_ALL_DATA: true
+          RUN_DATA_GEN: true
       - name: ${{ matrix.platform }} DataGen
         if: ${{ matrix.platform != 'common' }}
         run: ./gradlew :${{ matrix.platform }}:${{ matrix.platform == 'neoforge' && 'runClientData' || 'runData' }}
@@ -95,7 +108,7 @@ jobs:
       - name: Check updated files
         run: git status
       - name: Check diff
-        run: git diff --exit-code -- ./${{ matrix.platform }}/src/generated
+        run: git diff --exit-code -- ./${{ matrix.platform }}/src/generated ./common/src/generated
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

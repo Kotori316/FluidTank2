@@ -46,24 +46,25 @@ tasks.named("processCommonDataGenResources", ProcessResources::class) {
 runs {
     configureEach {
         systemProperty("neoforge.enabledGameTestNamespaces", modId)
-        systemProperty("mixin.debug.export", "true")
         modSources.add(modId, sourceSets["main"])
         shouldExportToIDE = false
     }
 
     create("client") {
         workingDirectory = project.file("run")
+        systemProperty("mixin.debug.export", "true")
         arguments("--username", "Kotori")
     }
     create("server") {
         workingDirectory = project.file("run-server")
     }
+    val junitConfiguration = project.configurations["junit"]
     create("gameTestServer") {
         jvmArgument("-ea")
         workingDirectory = project.file("game-test")
         modSources.add("${modId}_gametest", sourceSets["gameTest"])
         dependencies {
-            runtime(project.configurations["junit"])
+            runtime(junitConfiguration)
         }
     }
     create("clientData") {

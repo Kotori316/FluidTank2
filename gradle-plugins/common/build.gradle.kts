@@ -3,11 +3,15 @@ plugins {
 }
 
 repositories {
-    gradlePluginPortal()
+    maven {
+        name = "GoogleMirror"
+        url = uri("https://maven-central.storage-download.googleapis.com/maven2")
+    }
     maven { url = uri("https://maven.fabricmc.net/") }
     maven { url = uri("https://maven.minecraftforge.net/") }
     maven { url = uri("https://maven.architectury.dev/") }
     maven { url = uri("https://maven.kotori316.com/") }
+    gradlePluginPortal()
 }
 
 dependencies {

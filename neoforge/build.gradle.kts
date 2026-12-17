@@ -114,9 +114,6 @@ afterEvaluate {
 subsystems {
 }
 
-repositories {
-}
-
 dependencies {
     implementation("net.neoforged:neoforge:${project.property("neoforge_version")}")
 

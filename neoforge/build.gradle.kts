@@ -124,8 +124,7 @@ dependencies {
         isTransitive = false
     }
 
-    // TODO: Jade 26.4.1 fails to load with NeoForge 26.4.0.16 (CustomizeGuiOverlayEvent was removed). Back to implementation when fixed.
-    compileOnly(
+    implementation(
         "curse.maven:jade-324717:${project.property("jade_neoforge_id")}"
     )
     compileOnly(

@@ -38,7 +38,7 @@ final class StateAndModelProvider extends ModelProvider {
     static final String ITEM_RESERVOIR_BASE = "item/reservoirs";
 
     StateAndModelProvider(PackOutput output) {
-        super(output, FluidTankCommon.modId);
+        super(output);
     }
 
     @Override

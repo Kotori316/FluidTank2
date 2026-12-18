@@ -22,8 +22,8 @@ object FluidTankCommonDataProvider {
     PlatformConfigAccess.setInstance(() => ConfigData.FOR_TEST)
     FluidTankCommon.LOGGER.info("Start NeoForge common data generation")
 
-    event.addProvider(StateAndModelProvider(event.getGenerator.getPackOutput))
-    event.addProvider(PackMetadataGenerator(event.getGenerator.getPackOutput)
+    event.addProvider(output => StateAndModelProvider(output.withModId(FluidTankCommon.modId)))
+    event.addProvider(output => PackMetadataGenerator(output.withModId(FluidTankCommon.modId))
       .add(PackMetadataSection.CLIENT_TYPE, PackMetadataSection(Component.literal("FluidTank Resources"), DetectedVersion.BUILT_IN.packVersion(PackType.CLIENT_RESOURCES).minorRange()))
     )
   }

@@ -5,7 +5,8 @@ license = "All rights reserved"
 
 [[mods]]
 modId = "fluidtank"
-version = "${version}"
+version = "26.41.9"
+# version = "${version}"
 displayName = "Fluid Tank"
 displayURL = "https://github.com/Kotori316/FluidTank2"
 modUrl = "https://github.com/Kotori316/FluidTank2"

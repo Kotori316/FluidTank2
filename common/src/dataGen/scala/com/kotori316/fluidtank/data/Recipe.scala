@@ -2,7 +2,7 @@ package com.kotori316.fluidtank.data
 
 import com.kotori316.fluidtank.cat.PlatformChestAsTankAccess
 import com.kotori316.fluidtank.recipe.{TierRecipe, TierRecipeBuilder}
-import com.kotori316.fluidtank.reservoir.ReservoirRecipeConstant
+import com.kotori316.fluidtank.reservoir.{ItemReservoir, ReservoirRecipeConstant}
 import com.kotori316.fluidtank.tank.{PlatformTankAccess, Tier}
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.triggers.InventoryChangeTrigger
@@ -65,9 +65,10 @@ class Recipe(ip: IngredientProvider, recipeBootstrap: BootstrapContext[MCRecipe[
         .save(subItem.conditionedOutput(ip, recipeOutput))
     }
 
-    PlatformTankAccess.getInstance().getReservoirMap.forEach { (tier, reservoir) =>
+    PlatformTankAccess.getInstance().getReservoirMap.forEach { (tier, reservoirProvider) =>
       val tank = PlatformTankAccess.getInstance().getTankBlockMap.get(tier)
-      ShapelessRecipeBuilder.shapeless(items, RecipeCategory.TOOLS, reservoir.get())
+      val reservoir: ItemReservoir = reservoirProvider.get() // For compile
+      ShapelessRecipeBuilder.shapeless(items, RecipeCategory.TOOLS, reservoir)
         .requires(tank.get())
         .requires(Items.BUCKET)
         .requires(Items.BUCKET)

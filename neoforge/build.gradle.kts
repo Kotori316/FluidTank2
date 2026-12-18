@@ -178,8 +178,16 @@ val commonDataGenNeoForgeToml = tasks.register("commonDataGenNeoForgeToml", Dele
 }
 
 afterEvaluate {
-    tasks.named("testJunit") {
+    tasks.named("testJunit", Test::class) {
         outputs.upToDateWhen { false }
+        if (System.getenv("GITHUB_ACTIONS") != null) {
+            // Debug "Another FML loader is already active" on CI: log every thrown exception, even swallowed ones.
+            jvmArgs("-Xlog:exceptions=info")
+            testLogging {
+                showStandardStreams = true
+                exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+            }
+        }
     }
     tasks.named("runCommonData") {
         dependsOn(commonDataGenNeoForgeToml)

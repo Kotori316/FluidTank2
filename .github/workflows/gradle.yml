@@ -118,6 +118,7 @@ jobs:
             build/reports
             ${{ matrix.platform }}/build/reports
             ${{ matrix.platform }}/build/test-results
+            ${{ matrix.platform }}/runs/junit
             game-test/logs
             game-test/crash-reports
           if-no-files-found: ignore

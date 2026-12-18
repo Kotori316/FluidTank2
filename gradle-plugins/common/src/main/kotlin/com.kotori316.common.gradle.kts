@@ -23,7 +23,6 @@ repositories {
             includeGroup("com.mojang")
         }
     }
-    mavenCentral()
     maven {
         name = "ParchmentMC"
         url = uri("https://maven.parchmentmc.org")
@@ -31,6 +30,14 @@ repositories {
     maven {
         name = "NeoForged"
         url = uri("https://maven.neoforged.net/releases")
+    }
+    maven {
+        name = "FabricMC"
+        url = uri("https://maven.fabricmc.net/")
+        content {
+            includeGroup("net.fabricmc")
+            includeGroup("net.fabricmc.fabric-api")
+        }
     }
     maven {
         name = "Kotori316-main"
@@ -67,6 +74,11 @@ repositories {
         url = uri("https://storage.googleapis.com/kotori316-maven-test-storage/maven/")
     }
     mavenLocal()
+    maven {
+        name = "GoogleMirror"
+        url = uri("https://maven-central.storage-download.googleapis.com/maven2")
+    }
+    mavenCentral()
 }
 
 configurations {

@@ -5,8 +5,7 @@ license = "All rights reserved"
 
 [[mods]]
 modId = "fluidtank"
-version = "26.41.9"
-# version = "${version}"
+version = "${version}"
 displayName = "Fluid Tank"
 displayURL = "https://github.com/Kotori316/FluidTank2"
 modUrl = "https://github.com/Kotori316/FluidTank2"
@@ -22,6 +21,6 @@ iconFile = "assets/fluidtank/textures/icon.png"
 [[dependencies.fluidtank]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.4.0.25-beta, )"
+versionRange = "[26.4.1.0-beta, )"
 ordering = "NONE"
 side = "BOTH"

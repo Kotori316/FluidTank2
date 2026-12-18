@@ -26,14 +26,6 @@ repositories {
         }
     }
     maven {
-        name = "ParchmentMC"
-        url = uri("https://maven.parchmentmc.org")
-    }
-    maven {
-        name = "NeoForged"
-        url = uri("https://maven.neoforged.net/releases")
-    }
-    maven {
         name = "FabricMC"
         url = uri("https://maven.fabricmc.net/")
         content {
@@ -77,6 +69,14 @@ repositories {
         content {
             includeGroup("com.kotori316")
         }
+    }
+    maven {
+        name = "ParchmentMC"
+        url = uri("https://maven.parchmentmc.org")
+    }
+    maven {
+        name = "NeoForged"
+        url = uri("https://maven.neoforged.net/releases")
     }
     mavenLocal()
     maven {

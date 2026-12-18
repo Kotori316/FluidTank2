@@ -101,7 +101,10 @@ dependencies {
         "curse.maven:jade-324717:${project.property("jade_fabric_id")}"
     )
     compileOnly("mezz.jei:jei-${project.property("jei_fabric_repo_version")}-fabric-api:${project.property("jei_fabric_version")}")
-    runtimeOnly("mezz.jei:jei-${project.property("jei_fabric_repo_version")}-fabric:${project.property("jei_fabric_version")}")
+    /*runtimeOnly("mezz.jei:jei-${project.property("jei_fabric_repo_version")}-fabric:${project.property("jei_fabric_version")}") {
+        isTransitive = false
+    }
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.property("jei_fabric_repo_version")}-fabric:${project.property("mezz_config_fabric_version")}")*/
     //noinspection SpellCheckingInspection
     implementation(
         "teamreborn:energy:${project.property("fabric_energy_version")}"

@@ -134,10 +134,10 @@ dependencies {
         "appeng:appliedenergistics2:${project.property("ae2_neoforge_version")}"
     ) { isTransitive = false }
     compileOnly("mezz.jei:jei-${project.property("jei_neoforge_repo_version")}-neoforge-api:${project.property("jei_neoforge_version")}")
-    runtimeOnly("mezz.jei:jei-${project.property("jei_neoforge_repo_version")}-neoforge:${project.property("jei_neoforge_version")}") {
+    /*runtimeOnly("mezz.jei:jei-${project.property("jei_neoforge_repo_version")}-neoforge:${project.property("jei_neoforge_version")}") {
         isTransitive = false
     }
-    runtimeOnly("net.mezzdev.config:mezz_config-${project.property("jei_neoforge_repo_version")}-neoforge:${project.property("mezz_config_neoforge_version")}")
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.property("jei_neoforge_repo_version")}-neoforge:${project.property("mezz_config_neoforge_version")}")*/
     // Test Dependencies.
     // Required these libraries to execute the tests.
     // The library will avoid errors of ForgeRegistry and Capability.

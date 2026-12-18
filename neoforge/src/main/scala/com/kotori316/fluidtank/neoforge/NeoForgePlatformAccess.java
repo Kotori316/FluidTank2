@@ -61,7 +61,7 @@ final class NeoForgePlatformAccess implements PlatformAccess {
     @Override
     @NotNull
     public Fluid getBucketContent(BucketItem bucketItem) {
-        return bucketItem.content;
+        return bucketItem.getContent();
     }
 
     @Override

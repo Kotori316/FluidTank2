@@ -66,7 +66,7 @@ jobs:
           cache-read-only: ${{ github.event_name != 'push' }}
           add-job-summary: 'on-failure'
       - name: ${{ matrix.platform }} JUnit
-        run: ./gradlew :${{ matrix.platform }}:${{ matrix.platform == 'neoforge' && 'testJunit' || 'test' }}
+        run: ./gradlew :${{ matrix.platform }}:${{ matrix.platform == 'neoforge' && 'testJunit' || 'test' }} --info
         env:
           RUN_JUNIT: true
       - name: Prepare Runs
@@ -116,6 +116,8 @@ jobs:
           name: FluidTank2-${{ github.run_number }}-test-${{ matrix.platform }}
           path: |
             build/reports
+            ${{ matrix.platform }}/build/reports
+            ${{ matrix.platform }}/build/test-results
             game-test/logs
             game-test/crash-reports
           if-no-files-found: ignore

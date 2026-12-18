@@ -77,6 +77,19 @@ jobs:
         run: ./gradlew downloadAssets || ./gradlew downloadAssets || true
         env:
           RUN_GAME_TEST: true
+      - name: Compile Common DataGen
+        if: ${{ matrix.platform == 'neoforge' }}
+        run: ./gradlew :${{ matrix.platform }}:commonDataGenClasses
+        env:
+          TEST_UTILITY_LOG_ALL_DATA: true
+          RUN_DATA_GEN: true
+      - name: Common DataGen
+        if: ${{ matrix.platform == 'neoforge' }}
+        run: ./gradlew :${{ matrix.platform }}:runCommonData
+        timeout-minutes: 5
+        env:
+          TEST_UTILITY_LOG_ALL_DATA: true
+          RUN_DATA_GEN: true
       - name: ${{ matrix.platform }} DataGen
         if: ${{ matrix.platform != 'common' }}
         run: ./gradlew :${{ matrix.platform }}:${{ matrix.platform == 'neoforge' && 'runClientData' || 'runData' }}
@@ -97,7 +110,7 @@ jobs:
       - name: Check updated files
         run: git status
       - name: Check diff
-        run: git diff --exit-code -- ./${{ matrix.platform }}/src/generated
+        run: git diff --exit-code -- ./${{ matrix.platform }}/src/generated ./common/src/generated
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -110,49 +123,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
-  common-data-gen:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      DISABLE_FORGE: true
-      DISABLE_FABRIC: true
-      DISABLE_NEOFORGE: false
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - name: Setup Java JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version: '25.0.5+100000002.0.LTS'
-      - run: chmod +x ./gradlew
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-read-only: ${{ github.event_name != 'push' }}
-          add-job-summary: 'on-failure'
-      - uses: ./.github/actions/setup-maven-central-mirror
-      - run: ./gradlew :neoforge:commonDataGenClasses
-        env:
-          TEST_UTILITY_LOG_ALL_DATA: true
-          RUN_DATA_GEN: true
-      - name: DataGen
-        run: ./gradlew :neoforge:runCommonData
-        timeout-minutes: 5
-        env:
-          TEST_UTILITY_LOG_ALL_DATA: true
-          RUN_DATA_GEN: true
-      - name: Check updated files
-        run: git status
-      - name: Check diff
-        run: git diff --exit-code -- ./common/src/generated
-
   fabric-client-test:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 15
     container:
       image: eclipse-temurin:25-jdk-resolute
     permissions:
-      id-token: write
       contents: read
     env:
       DISABLE_FORGE: true
@@ -163,8 +139,6 @@ jobs:
       - name: Install dependencies
         run: apt-get update && apt-get install -y git xvfb libopenal1 mesa-vulkan-drivers libatomic1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: '0'
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: chmod +x ./gradlew
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
@@ -185,15 +159,34 @@ jobs:
           ALSOFT_DRIVERS: 'null'
           JAVA_TOOL_OPTIONS: '-Dorg.lwjgl.openal.libname=${{ steps.openal.outputs.path }}'
       - run: ls -R "${SCREENSHOT_DIR}"
-      - run: mkdir -p vrt/screenshots
+      - name: Upload screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vrt-screenshots
+          path: ${{ env.SCREENSHOT_DIR }}
+          if-no-files-found: error
+          retention-days: 1
+
+  fabric-client-test-upload:
+    needs: fabric-client-test
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: '0'
+      - name: Download screenshots
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: vrt-screenshots
+          path: vrt/screenshots
+      - run: ls -alR vrt/screenshots
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
-      - name: Check screenshots
-        run: |
-          set -x
-          mv ${SCREENSHOT_DIR}/* vrt/screenshots
-          ls -alR vrt/screenshots
       - run: npm ci
         working-directory: vrt
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0

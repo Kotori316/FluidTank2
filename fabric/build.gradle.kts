@@ -80,10 +80,6 @@ loom {
     }
 }
 
-repositories {
-
-}
-
 val minecraftVersion = project.property("minecraft_version") as String
 
 dependencies {
